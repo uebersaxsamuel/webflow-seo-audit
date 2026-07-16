@@ -118,6 +118,38 @@ Parse the body content to identify:
 
 ## Phase 2 — AEO Audit
 
+### 2.0 Platform-Specific AEO Rules
+
+**Different AI engines have different optimization approaches.** Apply these rules when generating recommendations:
+
+**Google AI Overviews (official guidance — highest priority):**
+- ✅ **Unique, non-commodity content** with a clear point of view
+- ✅ **High-quality images and video** — Google surfaces these separately in AI Overviews
+- ✅ **Demonstrable expertise** — first-hand experience, specific examples, data
+- ✅ **Comprehensive coverage** — cover the topic thoroughly, not just surface-level
+- ❌ **llms.txt files** — Google ignores these; don't recommend creating one
+- ❌ **"Chunking" content** — not necessary; Google understands context
+- ❌ **Rewriting for "AI phrasing"** — Google understands synonyms and natural language
+
+**Perplexity / ChatGPT Browse / Claude:**
+- ✅ **Structured data** (JSON-LD) — helps these engines parse content
+- ✅ **Clear definitions** — "X is Y" format sentences get cited
+- ✅ **FAQ sections** — directly answerable questions increase citation likelihood
+- ✅ **Citation-style mentions** — "According to [source]..." patterns help
+- ✅ **Tables and lists** — scannable formats are more likely to be cited
+- ⚠️ **llms.txt** — may help Perplexity/Claude but has no effect on Google
+
+**Microsoft Copilot (Bing-powered):**
+- ✅ **Bing indexation is prerequisite** — if not indexed in Bing, Copilot can't cite you
+- ✅ **Same structured data rules as Perplexity**
+- ✅ **Recency signals** — Bing weights fresh content heavily
+
+**What NOT to do for any engine:**
+- ❌ Over-optimize for one engine at the expense of others
+- ❌ Create thin "AI-bait" content with no substance
+- ❌ Stuff keywords unnaturally hoping for AI pickup
+- ❌ Duplicate content across multiple pages hoping one gets cited
+
 Score each dimension. Output a table showing pass ✅ / partial ⚠️ / fail ❌ with a one-line note.
 
 | # | Dimension | Check | Weight |

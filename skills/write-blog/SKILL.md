@@ -154,7 +154,9 @@ Do not proceed to Phase 2 until the user confirms a format.
 
 ---
 
-### Phase 2 — Keyword expansion (best-effort)
+### Phase 2 — Keyword expansion and SERP analysis
+
+#### 2.1 Keyword Expansion (best-effort)
 
 1. Expand with Keywords Everywhere:
    - Related keywords
@@ -169,6 +171,46 @@ Do not proceed to Phase 2 until the user confirms a format.
    - Recommended content format (checklist, how-to, comparison, glossary) aligned with intent
 
 If KE is not connected, provide a smaller keyword set based on reasoning and user input, and warn about missing volume evidence.
+
+#### 2.2 SERP Analysis (mandatory before outlining)
+
+**Before proposing an outline, analyze what's currently ranking.** This calibrates content depth, format, and angle.
+
+1. **Search the primary keyword** via web search
+2. **Analyze top 3–5 results** and extract:
+
+| Signal | What to capture |
+|--------|-----------------|
+| Word count | Rough estimate (short/medium/long) |
+| Content format | Listicle, how-to, comparison, guide, tool page |
+| Heading structure | Number of H2s, question vs statement headings |
+| Featured snippets | Does the SERP have a featured snippet? What format? |
+| People Also Ask | Capture 3–5 PAA questions — these are FAQ candidates |
+| AI Overviews | Does an AI Overview appear? What format (paragraph, list, steps)? |
+| Media | Do top results use images, videos, tables, tools? |
+
+3. **Identify the content gap** — what can we do better?
+   - Missing angle the competitors don't cover
+   - More specific/actionable content
+   - Better structure (if competitors are walls of text)
+   - Fresher data (if competitors have outdated stats)
+   - Unique expertise the user can provide
+
+4. **Calibrate the outline** based on SERP analysis:
+   - If competitors average 2000 words with 8 H2s, don't propose a 500-word article
+   - If featured snippet is a numbered list, structure content to win it
+   - If AI Overview appears, ensure direct answer in first 100 words
+   - If PAA questions overlap with intent, include them in FAQ
+
+**Output a brief SERP summary before the outline:**
+```
+## SERP Analysis — "{primary keyword}"
+
+Top results: [format] content, avg [X] sections, [featured snippet: yes/no], [AI Overview: yes/no]
+PAA questions: [list 3-5]
+Gap opportunity: [one sentence on what we can do better]
+Calibration: [X] word target, [Y] sections, [format recommendation]
+```
 
 ---
 
@@ -373,6 +415,40 @@ If any are found, surface a verification checklist:
 ```
 
 Do not proceed to Webflow creation until the user confirms or removes flagged items.
+
+### Phase 5.6 — Source Credibility Filter
+
+**When citing external sources, apply this credibility filter.** Not all sources carry equal weight for E-E-A-T and AI citation potential.
+
+| Source Type | Credibility | Use? | Notes |
+|-------------|-------------|------|-------|
+| Government (.gov, admin.ch, europa.eu) | **High** | ✅ Yes | Official data, regulations, statistics |
+| Academic (doi.org, .edu, university sites) | **High** | ✅ Yes | Peer-reviewed research, studies |
+| Industry research (Gartner, McKinsey, Forrester, Statista) | **High** | ✅ Yes | Cite with date, note if paywalled |
+| Major journalism (NZZ, Reuters, BBC, NYT) | **Medium-High** | ✅ Yes | Always include publication date |
+| Industry publications (from config `seo.preferredSources`) | **Medium-High** | ✅ Yes | Trade press, authoritative blogs |
+| Official vendor docs (Google, Microsoft, etc.) | **Medium-High** | ✅ Yes | Primary source for product claims |
+| Competitor blogs (from config `seo.avoidSources`) | **Low** | ⚠️ Avoid | Don't cite competitors as authorities |
+| Generic brand blogs | **Low** | ⚠️ Avoid | Unless they're the primary source on their own product |
+| Content farms, thin affiliate sites | **Very Low** | ❌ Never | No credibility, may be factually wrong |
+| Reddit, Quora, forums | **Low** | ❌ Never | Not citable as authoritative source |
+| Wikipedia | **Low** | ❌ Never | Use Wikipedia's sources instead, not Wikipedia itself |
+
+**Applying the filter:**
+1. For each external link in the draft, classify by the table above
+2. Flag any Low or Very Low credibility sources for removal or replacement
+3. If a claim is only supported by a Low credibility source, either:
+   - Find a better source
+   - Remove the claim
+   - Attribute it properly: "According to [low-credibility source]..." (weaker citation)
+
+**Output for flagged sources:**
+```
+⚠️ Source credibility check:
+- [URL]: Low credibility (competitor blog) — replace or remove
+- [URL]: Very Low credibility (content farm) — must replace
+- [Claim without source]: Find credible citation or remove
+```
 
 ---
 

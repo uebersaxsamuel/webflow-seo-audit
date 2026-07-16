@@ -282,6 +282,17 @@ Run all quick audit checks (see `/audit` skill) on the fetched homepage HTML, PL
 | TD1 | Indexation cross-reference | All published pages appear in GSC | Not-indexed list, orphan-indexed list | Webflow |
 | TD2 | Metadata completeness | All CMS templates have title/description rules, not falling back to `name` only | Templates using `name` as title | Webflow |
 | TD3 | Schema coverage per template | Each content template type has appropriate schema (Article for blog, etc.) | Templates missing schema | Webflow |
+
+**⚠️ Schema Markup Detection Limitation:**
+
+WebFetch cannot reliably detect JavaScript-injected JSON-LD (common in Webflow custom code, WordPress plugins, tag managers).
+
+When checking schema via WebFetch (fallback when Webflow MCP unavailable):
+- Never report "no schema found" as definitive failure
+- Note: "Schema not detected in static HTML — verify via Google Rich Results Test or browser console"
+- Mark as "Unverified" rather than "Fail" if JS injection is likely
+
+**Authoritative schema check:** When Webflow MCP is connected, read template custom code directly — this is the source of truth for Webflow sites.
 | TD4 | Crawl freshness | Top pages crawled within last 30 days | Pages with stale crawl | GSC |
 | TD5 | Sitemap vs live pages | Sitemap URL count matches published page count (within 10%) | Mismatch count | Webflow or sitemap fetch |
 | TD6 | No duplicate meta titles | Zero duplicate `<title>` values across all pages | Duplicate groups | GSC or crawl tool |
@@ -299,6 +310,58 @@ For checks marked "Webflow" in the Requires column: if Webflow MCP is unavailabl
 | AD3 | Author attribution coverage | Author byline present on ≥ 80% of blog CMS items | Coverage % |
 | AD4 | Author pages exist | CMS has author collection or about page with author details | Author entity evidence |
 | AD5 | E-E-A-T consistency | Experience/credential markers consistent across CMS items | Consistency score |
+
+### E-E-A-T Scoring Rubric
+
+For AD5 and Authority Level 4+ gates, use this structured rubric to evaluate E-E-A-T signals:
+
+**Experience (first-hand involvement):**
+| Signal | Points | Evidence to find |
+|--------|--------|------------------|
+| First-person accounts | +2 | "I tested...", "In my experience...", "When I implemented..." |
+| Specific examples from practice | +2 | Real client names (anonymized ok), actual metrics, dated events |
+| Process documentation | +1 | Screenshots, step-by-step from actual implementation |
+| Case studies | +2 | Problem → approach → result structure with specifics |
+| Missing experience signals | -2 | Generic advice with no evidence of having done it |
+
+**Expertise (knowledge and credentials):**
+| Signal | Points | Evidence to find |
+|--------|--------|------------------|
+| Author credentials stated | +2 | "X years in [field]", certifications, role titles |
+| Technical depth | +2 | Accurate terminology, nuanced explanations, edge cases covered |
+| Industry recognition | +1 | Speaking, publications, awards mentioned |
+| Author bio with expertise | +1 | Detailed bio beyond just name and photo |
+| No expertise signals | -2 | No author, no credentials, generic byline only |
+
+**Authoritativeness (reputation and recognition):**
+| Signal | Points | Evidence to find |
+|--------|--------|------------------|
+| External citations to site | +2 | Backlinks from industry sources (check via referring domains if available) |
+| Quoted by others | +2 | Press mentions, expert roundups |
+| Organization schema with sameAs | +1 | LinkedIn, industry profiles linked |
+| Person schema for authors | +1 | Structured author identity |
+| No authority signals | -1 | Site exists in isolation, no external validation |
+
+**Trustworthiness (accuracy and transparency):**
+| Signal | Points | Evidence to find |
+|--------|--------|------------------|
+| Sources cited | +2 | Links to studies, official docs, data sources |
+| Data with dates | +1 | "As of 2026", "Updated July 2026" |
+| Transparent methodology | +1 | "How we tested", "Our approach" |
+| Contact/about accessible | +1 | Clear business identity, reachable team |
+| Privacy policy, terms | +1 | Legal pages present |
+| Unverifiable claims | -2 | Stats without sources, absolute claims without evidence |
+
+**YMYL Topic Detection:**
+If the content covers Your Money or Your Life topics (health, finance, legal, safety), apply a 1.5x multiplier to negative signals. YMYL content with weak E-E-A-T is a "Must fix" finding.
+
+**Scoring:**
+- Sum all points across the 4 dimensions
+- Score range: -8 to +20
+- ≥ 12: Strong E-E-A-T (passes AD5, contributes to Level 4)
+- 6–11: Moderate E-E-A-T (passes AD5 with caveats)
+- 0–5: Weak E-E-A-T (fails AD5)
+- < 0: Critical E-E-A-T gap (Must fix)
 
 ### Measurement Checks (Deep)
 

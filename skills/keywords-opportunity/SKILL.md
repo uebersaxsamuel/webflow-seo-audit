@@ -235,6 +235,31 @@ else:                                              trend_direction = "→ flat"
 ```
 Store trend_direction on every query. If KE returns no trend data for a query (unavailable), default to "→ unknown".
 
+**AI Answer Risk classification** (required for every query):
+
+Classify each query by the likelihood that AI engines (ChatGPT, Perplexity, Google AI Overviews) will provide a complete answer directly, reducing click potential:
+
+| Risk Level | Signal Patterns | Priority Impact |
+|------------|-----------------|-----------------|
+| HIGH | Definitional ("what is"), factual ("how many"), calculations, simple how-to with clear steps | Deprioritize unless authority-building. AI answers these completely — users rarely click through. |
+| MEDIUM | Comparative ("X vs Y"), "best" queries, multi-step processes | Standard priority. AI gives partial answers but users still click for depth. |
+| LOW | Nuanced topics, opinion-based, personalization required, complex comparisons, local/situational | Boost priority. AI can't fully satisfy — users need human content. |
+
+```
+ai_risk classification:
+  if query matches "what is", "define", "meaning of", simple facts → HIGH
+  elif query matches "best", "vs", "compare", "how to [simple]" → MEDIUM
+  elif query requires nuance, opinion, personalization, complexity → LOW
+  else → MEDIUM (default)
+```
+
+Store `ai_risk` on every query. Use it in scoring (Phase 3) to adjust priority:
+- HIGH risk queries: multiply priority by 0.7 (discourage unless high volume)
+- MEDIUM risk queries: no adjustment
+- LOW risk queries: multiply priority by 1.3 (boost — these are defensible)
+
+Surface AI risk in the report tables alongside trend direction.
+
 ⚡ GUARD — **KE rate limits or API errors:**
 - Retry once with smaller batch (50 queries). If it fails again: proceed with partial enrichment, apply Volume Source Priority Rule for failed queries using GSC impressions.
 

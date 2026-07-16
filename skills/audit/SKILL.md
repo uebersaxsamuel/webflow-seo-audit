@@ -142,6 +142,19 @@ No heuristic language in pass/fail. Heuristics may only appear in recommendation
 | T3 | Canonical link present | `<link rel="canonical">` exists | Href value |
 | T4 | Open Graph tags present | `<meta property="og:title">` at minimum | Tags found |
 | T5 | JSON-LD present | `<script type="application/ld+json">` exists | Schema types detected |
+
+**⚠️ Schema Markup Detection Limitation:**
+
+WebFetch cannot reliably detect JavaScript-injected JSON-LD, which is common in Webflow (via custom code), WordPress (via plugins like Yoast, RankMath), and other modern CMS platforms.
+
+**Never report "no schema found" as a definitive failure based solely on WebFetch.**
+
+If T5–T10 checks fail (no JSON-LD detected in HTML):
+- Note in the report: "Schema markup not detected in static HTML. This check cannot detect JS-injected schema (common in Webflow custom code, WordPress plugins, or tag managers)."
+- Recommend verification via: Google Rich Results Test, or browser console: `document.querySelectorAll('script[type="application/ld+json"]')`
+- Do NOT penalize the Technical score solely for this — mark as "Unverified" rather than "Fail" if there's reason to believe JS injection is in use (e.g., modern CMS detected, GTM present).
+
+When Webflow MCP is available (in `/audit:deep`), read the actual template code to verify schema — this is the authoritative check.
 | T6 | Schema: Organization | JSON-LD contains `@type: Organization` | Snippet |
 | T7 | Schema: Article | JSON-LD contains `@type: Article` (or subtypes) | Snippet |
 | T8 | Schema: FAQPage | JSON-LD contains `@type: FAQPage` | Snippet |
