@@ -1,0 +1,112 @@
+{
+  "version": "1.0",
+  "created": "2026-07-15",
+  "updated": "2026-07-15",
+  "setupMode": "full",
+
+  "business": {
+    "name": "OnApply",
+    "description": "KI Recruiting Software und HR Beratung für mehr qualifizierte Mitarbeitende",
+    "webflowSiteUrl": "https://www.onapply.de",
+    "primaryGoal": "leads"
+  },
+
+  "audience": {
+    "primary": "HR-Manager:innen, Recruiter:innen, HR-Leiter:innen, Personalleiter:innen im DACH-Mittelstand; Geschäftsführer:innen in KMU ohne eigene HR-Abteilung",
+    "expertiseLevel": "intermediate",
+    "painPoints": {
+      "external": [
+        "Fachkräftemangel / zu wenig qualifizierte Bewerbungen",
+        "Zeitaufwändige manuelle Recruiting-Prozesse",
+        "Lange Time-to-Hire",
+        "Fehlende HR-Kapazitäten (besonders bei KMU ohne HR-Abteilung)",
+        "Unsicherheit: Darf ich KI nutzen für Recruiting und wie? (DSGVO, EU AI Act)",
+        "Flut an KI-generierten Bewerbungen → aufwändigeres Screening"
+      ],
+      "internal": [
+        {"emotion": "Überforderung", "quote": "Ich mache Recruiting nebenbei und werde nie fertig."},
+        {"emotion": "Kontrollverlust", "quote": "Ich weiß nicht, ob wir gute Leute übersehen."},
+        {"emotion": "Rechtfertigungsdruck", "quote": "Die Geschäftsführung fragt nach Zahlen, HR hat nur Bauchgefühl."},
+        {"emotion": "Angst vor Fehlern", "quote": "Was, wenn ich damit ein rechtliches Problem schaffe?"},
+        {"emotion": "Frust über Sichtbarkeit", "quote": "Der eigene Beitrag zum Unternehmenserfolg wird nicht gesehen."}
+      ]
+    },
+    "decisionFactors": [
+      "Benutzerfreundlichkeit / einfache Implementierung",
+      "Qualität der Bewerber",
+      "Zeitersparnis",
+      "Preis-Leistungs-Verhältnis",
+      "Deutschsprachiger Support"
+    ]
+  },
+
+  "markets": {
+    "regions": ["DE", "AT", "CH"],
+    "languages": ["de"],
+    "localNotes": "Formelle Anrede (Sie), DSGVO-konform, EU AI Act relevant, Gender-inklusive Sprache"
+  },
+
+  "brandVoice": {
+    "tone": ["Gender-inklusiv", "Kompetent", "Vertrauensvoll", "Dynamisch"],
+    "formality": "formal",
+    "avoid": ["Synergien", "revolutionär", "Game-Changer", "einzigartig", "next level", "State-of-the-art"],
+    "avoidAiPatterns": {
+      "phrases": ["In der heutigen Zeit", "Lassen Sie uns eintauchen", "Es ist kein Geheimnis", "Abschließend lässt sich sagen"],
+      "structures": ["emoji-bullets", "fazit-header", "zusammenfassung-header"],
+      "formatting": ["excessive-bold", "excessive-em-dashes"]
+    },
+    "humanSignals": {
+      "firstPerson": false,
+      "formalAddress": true,
+      "specificNumbers": true,
+      "genderInclusive": true
+    },
+    "exampleUrls": []
+  },
+
+  "seo": {
+    "primaryKeywords": [
+      "KI Recruiting",
+      "HR Beratung",
+      "Recruiting Software",
+      "Bewerbermanagement",
+      "Stellenanzeigenmanagement"
+    ],
+    "competitors": [
+      "join.com",
+      "recruitee.com",
+      "softgarden.com",
+      "workable.com",
+      "dvinci.de",
+      "onlyfy.com",
+      "hr4you.de"
+    ],
+    "keywordDensity": "natural",
+    "pillarPages": [
+      "https://www.onapply.de/leitfaden/ki-recruiting-guide",
+      "https://www.onapply.de/leitfaden/recruiting-beratung-mittelstand"
+    ],
+    "preferredSources": [".gov", ".edu", "haufe.de", "personalwirtschaft.de", "humanresourcesmanager.de"],
+    "avoidSources": ["join.com", "recruitee.com", "softgarden.com", "workable.com", "dvinci.de", "onlyfy.com", "hr4you.de"],
+    "metaTitleFormat": "- OnApply"
+  },
+
+  "aeo": {
+    "prioritizeCitations": true,
+    "faqStrategy": "mix",
+    "schemaTypes": ["Article", "FAQ"],
+    "eeatSignals": {
+      "authorCredentials": true,
+      "companyExperience": true,
+      "dataCitations": true,
+      "firstHandExperience": true
+    }
+  },
+
+  "content": {
+    "headingStyle": "sentence-case",
+    "listStyle": "mixed",
+    "paragraphLength": "flexible",
+    "ctaStyle": "Jetzt Erstgespräch vereinbaren"
+  }
+}
